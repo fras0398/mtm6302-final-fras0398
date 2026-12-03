@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#e6e6e8"/>
+  <rect x="12" y="12" width="376" height="196" fill="none" stroke="#424248" stroke-width="2"/>
+  <path d="M156,162 C160,120 174,104 200,104 C226,104 240,120 244,162 Z" fill="#303034"/>
+  <circle cx="196" cy="76" r="24" fill="#303034"/>
+  <polygon points="212,72 256,84 212,88" fill="#f4f4f4" stroke="#303034" stroke-width="2.5"/>
+  <circle cx="204" cy="72" r="4" fill="#850005"/>
+  <text x="200" y="192" fill="#303034" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">SCP-049 // HUMANOID PLAGUE ENTITY</text>
+</svg>

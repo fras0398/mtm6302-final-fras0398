@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#e6e6e8"/>
+  <rect x="12" y="12" width="376" height="196" fill="none" stroke="#424248" stroke-width="2"/>
+  <ellipse cx="200" cy="158" rx="92" ry="14" fill="#c4c4c8"/>
+  <path d="M126,154 C122,110 152,66 200,66 C248,66 278,110 274,154 C252,162 148,162 126,154 Z" fill="#e07a16" stroke="#303034" stroke-width="3"/>
+  <circle cx="180" cy="112" r="6" fill="#303034"/>
+  <circle cx="220" cy="112" r="6" fill="#303034"/>
+  <path d="M188,128 Q200,138 212,128" fill="none" stroke="#303034" stroke-width="3" stroke-linecap="round"/>
+  <text x="200" y="192" fill="#303034" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">SCP-999 // AMORPHOUS ORANGE ORGANISM</text>
+</svg>

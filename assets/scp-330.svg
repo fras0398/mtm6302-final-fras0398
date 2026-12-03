@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#e6e6e8"/>
+  <rect x="12" y="12" width="376" height="196" fill="none" stroke="#424248" stroke-width="2"/>
+  <ellipse cx="200" cy="96" rx="74" ry="18" fill="#8f8f96" stroke="#303034" stroke-width="2.5"/>
+  <circle cx="176" cy="92" r="8" fill="#64030f"/>
+  <circle cx="196" cy="88" r="8" fill="#303034"/>
+  <circle cx="218" cy="92" r="8" fill="#850005"/>
+  <path d="M126,96 C126,144 274,144 274,96 Z" fill="#b4b4bc" stroke="#303034" stroke-width="3"/>
+  <rect x="156" y="110" width="88" height="24" fill="#f4f4f4" stroke="#64030f" stroke-width="2"/>
+  <text x="200" y="125" fill="#64030f" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">MAX: 2 ONLY</text>
+  <text x="200" y="192" fill="#303034" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">SCP-330 // STAINLESS CANDY RECEPTACLE</text>
+</svg>

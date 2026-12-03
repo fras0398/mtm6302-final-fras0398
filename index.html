@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCP Safety Guide — Site Emergency Containment Reference</title>
+  <link rel="icon" type="image/svg+xml" href="assets/scp-emblem.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- site header with 5 security clearance buttons and light/dark theme toggle -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img src="assets/scp-emblem.svg" alt="SCP Foundation Emblem" class="brand-emblem" width="36" height="36">
+        <div class="brand-text">
+          <h1 class="site-title">SCP SAFETY GUIDE</h1>
+          <p class="site-subtitle">SITE EMERGENCY CONTAINMENT &amp; BREACH TERMINAL</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <nav class="clearance-nav" aria-label="Security Clearance Level">
+          <span class="clearance-nav-label" id="clearance-group-label">CLEARANCE:</span>
+          <div class="clearance-buttons" role="group" aria-labelledby="clearance-group-label">
+            <button type="button" class="clearance-btn is-active" data-level="1" aria-pressed="true"
+              aria-label="Security Clearance Level 1">
+              <span class="label-short" aria-hidden="true">L1</span>
+              <span class="label-full">Level 1</span>
+            </button>
+            <button type="button" class="clearance-btn" data-level="2" aria-pressed="false"
+              aria-label="Security Clearance Level 2">
+              <span class="label-short" aria-hidden="true">L2</span>
+              <span class="label-full">Level 2</span>
+            </button>
+            <button type="button" class="clearance-btn" data-level="3" aria-pressed="false"
+              aria-label="Security Clearance Level 3">
+              <span class="label-short" aria-hidden="true">L3</span>
+              <span class="label-full">Level 3</span>
+            </button>
+            <button type="button" class="clearance-btn" data-level="4" aria-pressed="false"
+              aria-label="Security Clearance Level 4">
+              <span class="label-short" aria-hidden="true">L4</span>
+              <span class="label-full">Level 4</span>
+            </button>
+            <button type="button" class="clearance-btn" data-level="5" aria-pressed="false"
+              aria-label="Security Clearance Level 5">
+              <span class="label-short" aria-hidden="true">L5</span>
+              <span class="label-full">Level 5</span>
+            </button>
+          </div>
+
+          <div id="loading-indicator" class="loading-indicator" hidden aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>SYNCING CLEARANCE...</span>
+          </div>
+        </nav>
+
+        <!-- optional dark and light theme toggle requested by client -->
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-pressed="false"
+          aria-label="Switch to dark theme">
+          <span id="theme-toggle-icon" aria-hidden="true">&#9789;</span>
+          <span id="theme-toggle-label">Dark Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- top drop-down status and error banner (hidden until an action runs) -->
+  <div id="status-banner" class="status-banner banner--success" role="alert" aria-live="assertive" hidden>
+    <div class="banner-inner">
+      <div class="banner-content">
+        <span id="banner-icon" class="banner-icon" aria-hidden="true">&#10003;</span>
+        <p id="banner-message" class="banner-message">Clearance Level 1 active.</p>
+      </div>
+      <button type="button" id="banner-dismiss-btn" class="banner-dismiss-btn"
+        aria-label="Dismiss status alert">&times;</button>
+    </div>
+  </div>
+
+  <!-- main workspace switching between directory view, scp detail view, and fallback view -->
+  <main id="main-content" class="app-main">
+    <!-- view 1: scp card directory (default screen) -->
+    <section id="directory-view" class="directory-view" aria-label="Site Anomaly Directory">
+      <!-- toolbar for bookmark filter and clearing saved bookmarks -->
+      <div class="directory-toolbar">
+        <div class="toolbar-actions">
+          <button type="button" id="filter-bookmarked-btn" class="btn btn--secondary" aria-pressed="false">
+            <span aria-hidden="true">&#9733;</span>
+            <span class="label-short" aria-hidden="true">Filter: Bookmarked (<span
+                class="bookmark-count">0</span>)</span>
+            <span class="label-full">Filter by Bookmarked (<span class="bookmark-count">0</span>)</span>
+          </button>
+          <button type="button" id="clear-bookmarks-btn" class="btn btn--secondary">
+            <span class="label-short" aria-hidden="true">Clear Bookmarks</span>
+            <span class="label-full">Clear All Bookmarks</span>
+          </button>
+        </div>
+        <p id="directory-summary" class="directory-summary" aria-live="polite">Showing 11 SCPs (2 Unlocked / 9 Locked)
+        </p>
+      </div>
+
+      <!-- pinned site bookmarks section (stays hidden when no cards are bookmarked) -->
+      <section id="pinned-bookmarks-section" class="pinned-section" aria-labelledby="pinned-heading" hidden>
+        <h2 id="pinned-heading" class="section-heading section-heading--crimson">&#9733; BOOKMARKED IN YOUR SITE (PINNED
+          AT TOP)</h2>
+        <div id="pinned-cards-grid" class="pinned-grid"></div>
+      </section>
+
+      <!-- empty bookmark filter message (shown only when filter is on with 0 bookmarks) -->
+      <section id="empty-bookmarks-state" class="empty-state-card" aria-labelledby="empty-bookmarks-heading" hidden>
+        <h2 id="empty-bookmarks-heading" class="empty-state-title">NO BOOKMARKED SCPs FOUND</h2>
+        <p class="empty-state-text">Tap &#9733; Bookmark on any unlocked SCP card to pin site-specific anomalies here
+          for rapid emergency access.</p>
+        <button type="button" id="show-all-scps-btn" class="btn btn--dark">Show All SCPs</button>
+      </section>
+
+      <!-- main grid of all 11 scp cards (initial level 1 state) -->
+      <section id="all-anomalies-section" class="all-anomalies-section" aria-labelledby="all-anomalies-heading">
+        <h2 id="all-anomalies-heading" class="section-heading">ALL SITE ANOMALIES</h2>
+        <div id="scp-list-container" class="scp-grid">
+          <!-- card 1: scp-1025 (unlocked at level 1) -->
+          <article class="scp-card scp-card--unlocked" data-scp-id="SCP-1025">
+            <div class="scp-card-body" tabindex="0" role="button"
+              aria-label="Open SCP-1025 Encyclopedia of Common Diseases safety guide">
+              <div class="scp-thumb">
+                <img src="assets/scp-1025.svg"
+                  alt="Schematic of SCP-1025, a closed hardcover encyclopedia stored in a containment safe">
+              </div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-1025</h3>
+                <p class="scp-card-nickname">Encyclopedia of Common Diseases</p>
+                <p class="scp-card-meta">Class: Safe | Clearance L1</p>
+                <p class="scp-card-summary scp-card-summary--mobile">Hardcover book inducing symptoms of any disease
+                  read inside its pages.</p>
+                <p class="scp-card-summary scp-card-summary--desktop">Hardcover book containing entries on common Earth
+                  diseases; reading an entry causes the reader to develop that disease within hours.</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-1025"
+                aria-pressed="false">&#9734; Bookmark</button>
+            </div>
+          </article>
+
+          <!-- card 2: scp-999 (unlocked at level 1) -->
+          <article class="scp-card scp-card--unlocked" data-scp-id="SCP-999">
+            <div class="scp-card-body" tabindex="0" role="button"
+              aria-label="Open SCP-999 The Tickle Monster safety guide">
+              <div class="scp-thumb">
+                <img src="assets/scp-999.svg" alt="Schematic of SCP-999, a large translucent orange slime organism">
+              </div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-999</h3>
+                <p class="scp-card-nickname">The Tickle Monster</p>
+                <p class="scp-card-meta">Class: Safe | Clearance L1</p>
+                <p class="scp-card-summary scp-card-summary--mobile">Docile orange slime blob that heals injuries and
+                  roams freely.</p>
+                <p class="scp-card-summary scp-card-summary--desktop">Sentient, affectionate mass of orange slime
+                  permitted to roam the facility; heals physical injuries on contact and must be sheltered during
+                  emergencies.</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-999"
+                aria-pressed="false">&#9734; Bookmark</button>
+            </div>
+          </article>
+
+          <!-- card 3: scp-087 (locked until level 2) -->
+          <article class="scp-card scp-card--locked" data-scp-id="SCP-087"
+            aria-label="SCP-087 locked, Clearance Level 2 required">
+            <div class="scp-card-body">
+              <div class="scp-thumb scp-thumb--locked" aria-hidden="true">LOCKED<br>LVL 2</div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-087: <span class="redacted-bar">[REDACTED]</span></h3>
+                <p class="scp-card-meta">Class: Euclid | Clearance L2</p>
+                <span class="redacted-block-line" aria-hidden="true"></span>
+                <p class="lock-requirement-text">Clearance Level 2 Required</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-087"
+                disabled>&#9734; Bookmark</button>
+            </div>
+          </article>
+
+          <!-- card 4: scp-330 (locked until level 2) -->
+          <article class="scp-card scp-card--locked" data-scp-id="SCP-330"
+            aria-label="SCP-330 locked, Clearance Level 2 required">
+            <div class="scp-card-body">
+              <div class="scp-thumb scp-thumb--locked" aria-hidden="true">LOCKED<br>LVL 2</div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-330: <span class="redacted-bar">[REDACTED]</span></h3>
+                <p class="scp-card-meta">Class: Safe | Clearance L2</p>
+                <span class="redacted-block-line" aria-hidden="true"></span>
+                <p class="lock-requirement-text">Clearance Level 2 Required</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-330"
+                disabled>&#9734; Bookmark</button>
+            </div>
+          </article>
+
+          <!-- card 5: scp-008 (locked until level 3) -->
+          <article class="scp-card scp-card--locked" data-scp-id="SCP-008"
+            aria-label="SCP-008 locked, Clearance Level 3 required">
+            <div class="scp-card-body">
+              <div class="scp-thumb scp-thumb--locked" aria-hidden="true">LOCKED<br>LVL 3</div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-008: <span class="redacted-bar">[REDACTED]</span></h3>
+                <p class="scp-card-meta">Class: Euclid | Clearance L3</p>
+                <span class="redacted-block-line" aria-hidden="true"></span>
+                <p class="lock-requirement-text">Clearance Level 3 Required</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-008"
+                disabled>&#9734; Bookmark</button>
+            </div>
+          </article>
+
+          <!-- card 6: scp-035 (locked until level 3) -->
+          <article class="scp-card scp-card--locked" data-scp-id="SCP-035"
+            aria-label="SCP-035 locked, Clearance Level 3 required">
+            <div class="scp-card-body">
+              <div class="scp-thumb scp-thumb--locked" aria-hidden="true">LOCKED<br>LVL 3</div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-035: <span class="redacted-bar">[REDACTED]</span></h3>
+                <p class="scp-card-meta">Class: Keter | Clearance L3</p>
+                <span class="redacted-block-line" aria-hidden="true"></span>
+                <p class="lock-requirement-text">Clearance Level 3 Required</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-035"
+                disabled>&#9734; Bookmark</button>
+            </div>
+          </article>
+
+          <!-- card 7: scp-049 (locked until level 4) -->
+          <article class="scp-card scp-card--locked" data-scp-id="SCP-049"
+            aria-label="SCP-049 locked, Clearance Level 4 required">
+            <div class="scp-card-body">
+              <div class="scp-thumb scp-thumb--locked" aria-hidden="true">LOCKED<br>LVL 4</div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-049: <span class="redacted-bar">[REDACTED]</span></h3>
+                <p class="scp-card-meta">Class: Euclid | Clearance L4</p>
+                <span class="redacted-block-line" aria-hidden="true"></span>
+                <p class="lock-requirement-text">Clearance Level 4 Required</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-049"
+                disabled>&#9734; Bookmark</button>
+            </div>
+          </article>
+
+          <!-- card 8: scp-096 (locked until level 4) -->
+          <article class="scp-card scp-card--locked" data-scp-id="SCP-096"
+            aria-label="SCP-096 locked, Clearance Level 4 required">
+            <div class="scp-card-body">
+              <div class="scp-thumb scp-thumb--locked" aria-hidden="true">LOCKED<br>LVL 4</div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-096: <span class="redacted-bar">[REDACTED]</span></h3>
+                <p class="scp-card-meta">Class: Euclid | Clearance L4</p>
+                <span class="redacted-block-line" aria-hidden="true"></span>
+                <p class="lock-requirement-text">Clearance Level 4 Required</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-096"
+                disabled>&#9734; Bookmark</button>
+            </div>
+          </article>
+
+          <!-- card 9: scp-106 (locked until level 5) -->
+          <article class="scp-card scp-card--locked" data-scp-id="SCP-106"
+            aria-label="SCP-106 locked, Clearance Level 5 required">
+            <div class="scp-card-body">
+              <div class="scp-thumb scp-thumb--locked" aria-hidden="true">LOCKED<br>LVL 5</div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-106: <span class="redacted-bar">[REDACTED]</span></h3>
+                <p class="scp-card-meta">Class: Keter | Clearance L5</p>
+                <span class="redacted-block-line" aria-hidden="true"></span>
+                <p class="lock-requirement-text">Clearance Level 5 Required</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-106"
+                disabled>&#9734; Bookmark</button>
+            </div>
+          </article>
+
+          <!-- card 10: scp-610 (locked until level 5) -->
+          <article class="scp-card scp-card--locked" data-scp-id="SCP-610"
+            aria-label="SCP-610 locked, Clearance Level 5 required">
+            <div class="scp-card-body">
+              <div class="scp-thumb scp-thumb--locked" aria-hidden="true">LOCKED<br>LVL 5</div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-610: <span class="redacted-bar">[REDACTED]</span></h3>
+                <p class="scp-card-meta">Class: Keter | Clearance L5</p>
+                <span class="redacted-block-line" aria-hidden="true"></span>
+                <p class="lock-requirement-text">Clearance Level 5 Required</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-610"
+                disabled>&#9734; Bookmark</button>
+            </div>
+          </article>
+
+          <!-- card 11: scp-076-2 (locked until level 5) -->
+          <article class="scp-card scp-card--locked" data-scp-id="SCP-076-2"
+            aria-label="SCP-076-2 locked, Clearance Level 5 required">
+            <div class="scp-card-body">
+              <div class="scp-thumb scp-thumb--locked" aria-hidden="true">LOCKED<br>LVL 5</div>
+              <div class="scp-card-info">
+                <h3 class="scp-card-code">SCP-076-2: <span class="redacted-bar">[REDACTED]</span></h3>
+                <p class="scp-card-meta">Class: Keter | Clearance L5</p>
+                <span class="redacted-block-line" aria-hidden="true"></span>
+                <p class="lock-requirement-text">Clearance Level 5 Required</p>
+              </div>
+            </div>
+            <div class="scp-card-footer">
+              <button type="button" class="btn btn--secondary card-bookmark-btn" data-bookmark-id="SCP-076-2"
+                disabled>&#9734; Bookmark</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- view 2: full-screen scp detail view shown when a card is clicked -->
+    <section id="scp-detail-view" class="detail-view" aria-labelledby="detail-header-meta" hidden>
+      <div class="detail-topbar">
+        <button type="button" id="back-to-list-btn" class="btn btn--dark">
+          &larr; <span class="label-short" aria-hidden="true">Back to List</span><span class="label-full">Back to
+            Directory</span>
+        </button>
+        <div id="detail-header-meta" class="detail-header-meta">SCP-035 &mdash; The Possessive Mask | Keter | Clearance
+          L3</div>
+      </div>
+
+      <div class="detail-layout">
+        <!-- left column: breach safety plan and re-containment steps -->
+        <div class="detail-primary-col">
+          <article id="priority-safety-card" class="safety-plan-card" aria-labelledby="safety-plan-heading">
+            <div class="safety-plan-header">
+              <h2 id="safety-plan-heading">&#9888; WHAT TO DO WHEN A BREACH HAPPENS (PRIORITY SAFETY PLAN)</h2>
+            </div>
+            <ol id="safety-plan-list" class="safety-plan-list">
+              <li>Vacate the SCP-035 containment sector immediately if a breach occurs nearby.</li>
+              <li>Do NOT approach the mask or touch the corrosive black liquid seeping from its eyes and mouth.</li>
+              <li>Proceed to the nearest shelter and report SCP-035's exact location to Security.</li>
+              <li>Alert guards immediately if you experience any mental compulsion or urge to wear the mask.</li>
+            </ol>
+          </article>
+
+          <!-- re-containment section (opens right away when a card is clicked, and can be toggled) -->
+          <section class="recontain-section" aria-label="Re-Containment Procedure">
+            <button type="button" id="recontain-toggle-btn" class="btn btn--recontain" aria-expanded="true"
+              aria-controls="recontain-panel">
+              <span id="recontain-btn-label">HOW TO RE-CONTAIN (SCIENTIST PROTOCOL)</span>
+              <span id="recontain-chevron" aria-hidden="true">&#9650;</span>
+            </button>
+
+            <div id="recontain-panel" class="recontain-panel">
+              <h3 id="recontain-panel-heading" class="recontain-panel-heading">SCIENTIST RE-CONTAINMENT AUTHORIZED (2
+                GUARDS REQUIRED)</h3>
+              <ol id="recontain-steps-list" class="recontain-steps-list">
+                <li>Step 1: Make sure at least 2 guards watch you re-contain the SCP.</li>
+                <li>Step 2: Wear protective gloves; do not touch any part of the mask or the black liquid with your
+                  skin.</li>
+                <li>Step 3: Place the mask in its glass box and seal the door.</li>
+                <li>Step 4: Leave the room. Report to the guards anytime if you feel the urge to put the mask on and
+                  they will assist.</li>
+              </ol>
+              <p id="recontain-warning-text" class="recontain-warning-text" hidden></p>
+            </div>
+          </section>
+        </div>
+
+        <!-- right column: image, full description, and all extra notes from the client document -->
+        <div class="detail-secondary-col">
+          <div id="detail-visual-box" class="detail-visual-box">
+            <img id="detail-image" src="assets/scp-035.svg"
+              alt="Schematic of SCP-035, a porcelain comedy-tragedy mask secreting black liquid">
+            <p id="detail-visual-caption" class="detail-visual-caption">Porcelain Comedy/Tragedy Mask</p>
+          </div>
+
+          <article class="anomaly-profile-card" aria-labelledby="profile-heading">
+            <h2 id="profile-heading" class="profile-heading">ANOMALY PROFILE &amp; BRIEF DETAILS</h2>
+            <dl class="profile-meta-list">
+              <dt>SCP Number:</dt>
+              <dd id="detail-number-val">SCP-035</dd>
+              <dt>Nickname:</dt>
+              <dd id="detail-nickname-val">The Possessive Mask</dd>
+              <dt>Object Class:</dt>
+              <dd id="detail-class-val">Keter</dd>
+              <dt>Clearance:</dt>
+              <dd id="detail-clearance-val">Level 3</dd>
+              <dt>Scientist Re-Contain:</dt>
+              <dd id="detail-recontain-val">Yes (2 Guards Required)</dd>
+            </dl>
+
+            <h3 class="profile-subheading">Description</h3>
+            <p id="detail-description" class="profile-description">SCP-035 is a sentient old porcelain mask that can
+              change between a mask of comedy and a mask of tragedy. It cannot move on its own besides its facial
+              expressions, and an unknown black liquid constantly seeps out of its eyes and mouth.</p>
+
+            <h3 class="profile-subheading">Containment &amp; Additional Document Information</h3>
+            <ul id="detail-extra-notes" class="detail-extra-list">
+              <li>When SCP-035 changes its state, all visual records—including images, videos, and even
+                illustrations—change with it.</li>
+              <li>The body of anyone who wears the mask decays at an incredibly fast rate.</li>
+              <li>SCP-035 can control the mind of anyone it comes in contact with, even from a small distance away.</li>
+            </ul>
+
+            <div class="restricted-block">
+              <h3 class="profile-subheading">Restricted Clearance Notes (<span id="detail-restricted-req">Level
+                  4+</span>)</h3>
+              <p id="detail-restricted-text" class="restricted-text restricted-text--censored">[REDACTED — CLEARANCE
+                LEVEL 4 REQUIRED TO VIEW RESTRICTED DETAILS]</p>
+            </div>
+          </article>
+
+          <button type="button" id="detail-bookmark-btn" class="btn btn--secondary btn--full"
+            aria-pressed="false">&#9734; Bookmark This SCP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- view 3: missing data fallback card when a record fails to load -->
+    <section id="fallback-detail-card" class="fallback-view" aria-labelledby="fallback-heading" hidden>
+      <div class="detail-topbar">
+        <button type="button" id="fallback-back-btn" class="btn btn--dark">&larr; Back to Directory</button>
+        <span class="detail-header-meta">RECORD DATA UNAVAILABLE</span>
+      </div>
+
+      <article class="fallback-card">
+        <div class="safety-plan-header">
+          <h2 id="fallback-heading">&#9888; MISSING DATA FALLBACK — BROAD EMERGENCY BREACH PROTOCOL</h2>
+        </div>
+        <div class="fallback-body">
+          <p class="fallback-notice">Anomaly record failed to load or is missing from the local terminal cache. Treat
+            the entity as an unconfirmed Keter-class hazard and follow universal survival rules immediately:</p>
+          <ol class="safety-plan-list">
+            <li>Evacuate the immediate corridor or containment chamber without attempting visual inspection.</li>
+            <li>Proceed calmly to the nearest reinforced site shelter and seal all blast doors.</li>
+            <li>Stay clear of observation windows and report your sector location to Site Security.</li>
+            <li>Remain inside the shelter until Mobile Task Force (MTF) or Site Command issues an official all-clear.
+            </li>
+          </ol>
+          <div class="recontain-warning-box">
+            <strong>DO NOT ATTEMPT RE-CONTAINMENT:</strong> Missing containment records must always be treated as unsafe
+            for researcher intervention. Await authorized MTF/Security response.
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- site footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>SCP FOUNDATION INTERNAL SAFETY GUIDE // MTM6302 MILESTONE 3</span>
+      <span>CLEARANCE, THEME &amp; SITE BOOKMARKS STORED LOCALLY</span>
+    </div>
+  </footer>
+
+  <!-- load scp dataset first, then main application logic -->
+  <script src="data/scps.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

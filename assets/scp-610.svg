@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#e6e6e8"/>
+  <rect x="12" y="12" width="376" height="196" fill="none" stroke="#64030f" stroke-width="2.5"/>
+  <path d="M132,148 C126,112 156,74 196,78 C222,64 268,84 266,124 C272,144 252,158 228,156 C196,162 152,160 132,148 Z" fill="#64030f" stroke="#303034" stroke-width="3"/>
+  <circle cx="178" cy="112" r="10" fill="#850005"/>
+  <circle cx="222" cy="118" r="13" fill="#850005"/>
+  <text x="200" y="192" fill="#64030f" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">SCP-610 // CRYOGENIC BIO-CONTAINMENT</text>
+</svg>

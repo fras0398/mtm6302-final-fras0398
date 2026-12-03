@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="SCP Foundation Emblem">
+  <rect width="120" height="120" fill="#303034"/>
+  <circle cx="60" cy="60" r="46" fill="none" stroke="#f4f4f4" stroke-width="5"/>
+  <circle cx="60" cy="60" r="32" fill="none" stroke="#f4f4f4" stroke-width="4"/>
+  <!-- three outer notches -->
+  <rect x="54" y="8" width="12" height="14" fill="#303034"/>
+  <rect x="54" y="98" width="12" height="14" fill="#303034"/>
+  <rect x="12" y="76" width="14" height="12" transform="rotate(-30 19 82)" fill="#303034"/>
+  <rect x="94" y="76" width="14" height="12" transform="rotate(30 101 82)" fill="#303034"/>
+  <!-- three inward arrows -->
+  <polygon points="60,34 52,22 68,22" fill="#850005"/>
+  <line x1="60" y1="12" x2="60" y2="24" stroke="#f4f4f4" stroke-width="4"/>
+  <polygon points="37,73 23,73 31,86" fill="#850005"/>
+  <line x1="18" y1="84" x2="29" y2="78" stroke="#f4f4f4" stroke-width="4"/>
+  <polygon points="83,73 97,73 89,86" fill="#850005"/>
+  <line x1="102" y1="84" x2="91" y2="78" stroke="#f4f4f4" stroke-width="4"/>
+  <circle cx="60" cy="60" r="8" fill="#850005"/>
+</svg>

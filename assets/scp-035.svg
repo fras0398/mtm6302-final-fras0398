@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#e6e6e8"/>
+  <rect x="12" y="12" width="376" height="196" fill="none" stroke="#424248" stroke-width="2"/>
+  <path d="M156,46 C156,36 244,36 244,46 L240,122 C236,154 214,166 200,166 C186,166 164,154 160,122 Z" fill="#ffffff" stroke="#303034" stroke-width="3"/>
+  <ellipse cx="182" cy="86" rx="10" ry="7" fill="#303034"/>
+  <ellipse cx="218" cy="86" rx="10" ry="7" fill="#303034"/>
+  <path d="M182,93 L180,126 M218,93 L220,130" stroke="#18181b" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M180,128 Q200,144 220,128 Q200,136 180,128 Z" fill="#303034"/>
+  <text x="200" y="192" fill="#303034" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">SCP-035 // PORCELAIN MASK (GLASS SEALED)</text>
+</svg>

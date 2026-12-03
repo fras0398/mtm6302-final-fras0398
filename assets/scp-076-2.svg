@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#303034"/>
+  <rect x="12" y="12" width="376" height="196" fill="none" stroke="#850005" stroke-width="2.5"/>
+  <rect x="136" y="48" width="92" height="108" fill="#424248" stroke="#d7d7d7" stroke-width="2.5"/>
+  <text x="182" y="106" fill="#f4f4f4" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">076-1</text>
+  <line x1="258" y1="42" x2="258" y2="156" stroke="#850005" stroke-width="5"/>
+  <line x1="242" y1="126" x2="274" y2="126" stroke="#f4f4f4" stroke-width="4"/>
+  <text x="200" y="192" fill="#f4f4f4" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">SCP-076-2 // KETER COMBAT ENTITY</text>
+</svg>

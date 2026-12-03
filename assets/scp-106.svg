@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#303034"/>
+  <rect x="12" y="12" width="376" height="196" fill="none" stroke="#850005" stroke-width="2.5"/>
+  <rect x="130" y="42" width="140" height="106" fill="none" stroke="#d7d7d7" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <circle cx="200" cy="82" r="18" fill="#141416" stroke="#850005" stroke-width="2"/>
+  <path d="M174,132 C176,106 224,106 226,132 Z" fill="#141416" stroke="#850005" stroke-width="2"/>
+  <line x1="120" y1="162" x2="280" y2="162" stroke="#850005" stroke-width="3"/>
+  <text x="200" y="192" fill="#f4f4f4" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">SCP-106 // MAGNETIC LEVITATION CELL</text>
+</svg>
