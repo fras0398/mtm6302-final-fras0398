@@ -126,7 +126,7 @@ const SCP_DATABASE = [
     imageAlt: "Schematic of SCP-330, a stainless-steel bowl of wrapped candies with a 'take no more than two please!!' note",
     imageCaption: "Stainless-Steel Candy Bowl",
     shortSummary: "Candy bowl that severs hands at the wrists if more than two are taken.",
-    desktopSummary: "Stainless-steel bowl full of wrapped candy labeled 'take no more than two please!!' Taking 3 or more candies within 24 hours severs the taker's hands at the wrists.",
+    desktopSummary: "Stainless-steel bowl full of wrapped candy labelled 'take no more than two please!!' Taking 3 or more candies within 24 hours severs the taker's hands at the wrists.",
     description: "SCP-330 is a Safe-class SCP that takes the form of a stainless-steel bowl full of a varying amount of wrapped candy. On the front of the bowl is a note that reads 'take no more than two please!!' Taking 1 or 2 candies causes no harm, but taking 3 or more candies within a 24-hour period severs the person's hands at the wrists by an unknown force.",
     additionalNotes: [
       "The 2-candy limit applies across a rolling 24-hour period.",
@@ -376,11 +376,11 @@ const SCP_DATABASE = [
     imageAlt: "Schematic of SCP-076-1 stone cube containment and bladed weapon warning",
     imageCaption: "Stone Cube SCP-076-1 / Combat Entity",
     shortSummary: "Hyper-aggressive humanoid demi-god wielding a large sword.",
-    desktopSummary: "Aggressive humanoid demi-god contained inside stone cube SCP-076-1; withstands .50-caliber bullets, moves at extreme speeds, and wields a large sword.",
+    desktopSummary: "Aggressive humanoid demi-god contained inside stone cube SCP-076-1; withstands .50-calibre bullets, moves at extreme speeds, and wields a large sword.",
     description: "SCP-076-2 is a Keter-class SCP that resembles a humanoid and is by all definitions a demi-god. It is contained within a stone cube known as SCP-076-1, which studies show has existed on Earth for at least 10,000 years.",
     additionalNotes: [
       "Incredibly aggressive toward humans and requires a high rank to test on.",
-      "Can tank many bullets shot from a .50-caliber gun, moves at incredibly fast speeds, and wields a large sword as a weapon."
+      "Can tank many bullets shot from a .50-calibre gun, moves at incredibly fast speeds, and wields a large sword as a weapon."
     ],
     restrictedDetails: {
       requiredLevel: 5,

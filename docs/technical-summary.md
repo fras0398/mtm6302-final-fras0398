@@ -30,7 +30,7 @@ Structured JavaScript objects organize both the domain dataset and runtime UI st
 ---
 
 ## 3. Functions
-Application behavior is broken into single-responsibility functions in `js/app.js`:
+Application behaviour is broken into single-responsibility functions in `js/app.js`:
 
 * **Initialization & State Hydration:** `initApp()` (line 106) loads and validates persisted preferences from `localStorage` and triggers the initial UI render.
 * **Data Filtering & Access Checks:** `isScpUnlocked(scp)` (line 147) evaluates clearance eligibility; `getVisibleScps()` (line 151) partitions `SCP_DATABASE` into `pinnedScps` and `directoryScps`.

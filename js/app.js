@@ -21,7 +21,7 @@
    1. variables, storage keys, and main application state
    pseudocode:
    - store localStorage key names in STORAGE_KEYS so saved preferences stay consistent
-   - initialise appState with safe defaults (clearanceLevel: 1, empty bookmarks,
+   - initialize appState with safe defaults (clearanceLevel: 1, empty bookmarks,
      filterBookmarkedOnly: false, activeScpId: null, recontainmentOpen: true,
      theme: "light")
    - query and cache all required dom elements once on script load
@@ -40,6 +40,8 @@ const appState = {
   recontainmentOpen: true,
   theme: "light"
 };
+
+let bannerTimeoutId = null;
 
 const dom = {
   clearanceButtons: document.querySelectorAll(".clearance-btn"),
@@ -207,6 +209,11 @@ function toggleTheme() {
      render schematic/visual hazard warning, and redact restricted notes if needed
    -------------------------------------------------------------------------- */
 function showBanner(type, message) {
+  if (bannerTimeoutId) {
+    clearTimeout(bannerTimeoutId);
+    bannerTimeoutId = null;
+  }
+
   dom.statusBanner.classList.remove("banner--success", "banner--error", "banner--warning");
   if (type === "error") {
     dom.statusBanner.classList.add("banner--error");
@@ -217,12 +224,19 @@ function showBanner(type, message) {
   } else {
     dom.statusBanner.classList.add("banner--success");
     dom.bannerIcon.textContent = "✓";
+    bannerTimeoutId = setTimeout(() => {
+      hideBanner();
+    }, 5000);
   }
   dom.bannerMessage.textContent = message;
   dom.statusBanner.hidden = false;
 }
 
 function hideBanner() {
+  if (bannerTimeoutId) {
+    clearTimeout(bannerTimeoutId);
+    bannerTimeoutId = null;
+  }
   dom.statusBanner.hidden = true;
 }
 
@@ -292,6 +306,7 @@ function renderCardList() {
     span.textContent = String(appState.bookmarkedIds.length);
   });
 
+  dom.clearBookmarksBtn.disabled = appState.bookmarkedIds.length === 0;
   dom.filterBookmarkedBtn.classList.toggle("is-active", appState.filterBookmarkedOnly);
   dom.filterBookmarkedBtn.setAttribute("aria-pressed", String(appState.filterBookmarkedOnly));
   dom.directorySummary.textContent = `Showing ${directoryScps.length} SCPs (${unlockedCount} Unlocked / ${lockedCount} Locked)`;
@@ -416,12 +431,23 @@ function updateDetailBookmarkButton() {
 }
 
 function closeDetailView() {
+  const previousScpId = appState.activeScpId;
   hideBanner();
   appState.activeScpId = null;
   dom.detailView.hidden = true;
   dom.fallbackView.hidden = true;
   dom.directoryView.hidden = false;
   renderCardList();
+
+  if (previousScpId) {
+    const targetCardBody = dom.scpListContainer.querySelector(
+      `.scp-card[data-scp-id="${previousScpId}"] .scp-card-body`
+    );
+    if (targetCardBody) {
+      targetCardBody.focus();
+      targetCardBody.scrollIntoView({ block: "nearest" });
+    }
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -671,6 +697,16 @@ function bindEvents() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && (!dom.detailView.hidden || !dom.fallbackView.hidden)) {
       closeDetailView();
+      return;
+    }
+
+    if (
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey &&
+      ["1", "2", "3", "4", "5"].includes(event.key)
+    ) {
+      setClearanceLevel(Number(event.key));
     }
   });
 }
