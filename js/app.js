@@ -46,8 +46,8 @@ let bannerTimeoutId = null;
 const dom = {
   clearanceButtons: document.querySelectorAll(".clearance-btn"),
   themeToggleBtn: document.getElementById("theme-toggle-btn"),
-  themeToggleIcon: document.getElementById("theme-toggle-icon"),
-  themeToggleLabel: document.getElementById("theme-toggle-label"),
+  themeOptionLight: document.getElementById("theme-option-light"),
+  themeOptionDark: document.getElementById("theme-option-dark"),
   loadingIndicator: document.getElementById("loading-indicator"),
   statusBanner: document.getElementById("status-banner"),
   bannerIcon: document.getElementById("banner-icon"),
@@ -172,13 +172,15 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", nextTheme);
 
   const isDark = nextTheme === "dark";
-  dom.themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+  dom.themeToggleBtn.setAttribute("aria-checked", String(isDark));
   dom.themeToggleBtn.setAttribute(
     "aria-label",
-    isDark ? "Switch to light theme" : "Switch to dark theme"
+    isDark
+      ? "Theme: Dark active. Activate to switch to light theme."
+      : "Theme: Light active. Activate to switch to dark theme."
   );
-  dom.themeToggleIcon.textContent = isDark ? "☀" : "☽";
-  dom.themeToggleLabel.textContent = isDark ? "Light Theme" : "Dark Theme";
+  dom.themeOptionLight.classList.toggle("is-active", !isDark);
+  dom.themeOptionDark.classList.toggle("is-active", isDark);
 }
 
 function toggleTheme() {
