@@ -1,5 +1,5 @@
 /* ==========================================================================
-   js/app.js — milestone 3 javascript implementation plan & interactive prototype
+   js/app.js — final project interactive implementation
    handles security clearance levels, site bookmarks, card detail views,
    re-containment procedures, light/dark theme switching, and local storage
 
@@ -663,6 +663,12 @@ function bindEvents() {
   dom.detailBookmarkBtn.addEventListener("click", () => {
     if (appState.activeScpId) {
       toggleBookmark(appState.activeScpId);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && (!dom.detailView.hidden || !dom.fallbackView.hidden)) {
+      closeDetailView();
     }
   });
 }
