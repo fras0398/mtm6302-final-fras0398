@@ -339,6 +339,7 @@ function openScpDetail(scpId) {
     return;
   }
 
+  hideBanner();
   appState.activeScpId = scp.id;
   // display the re-containment section right away when a card is clicked
   appState.recontainmentOpen = true;
@@ -415,6 +416,7 @@ function updateDetailBookmarkButton() {
 }
 
 function closeDetailView() {
+  hideBanner();
   appState.activeScpId = null;
   dom.detailView.hidden = true;
   dom.fallbackView.hidden = true;
